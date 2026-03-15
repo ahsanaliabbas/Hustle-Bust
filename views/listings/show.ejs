@@ -1,0 +1,82 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="py-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <div class="card shadow-lg border-0 mb-4">
+        <div class="position-relative" style="height: 400px; overflow: hidden;">
+          <img
+            src="<%= listing.image.url %>"
+            class="card-img-top w-100 h-100 object-fit-cover"
+            alt="<%= listing.title %>"
+            onerror="this.src='https://via.placeholder.com/800x400?text=Image+Not+Available'"
+          />
+        </div>
+        
+        <div class="card-body p-5">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <h1 class="card-title mb-2"><%= listing.title %></h1>
+              <div class="d-flex align-items-center text-muted mb-3">
+                <i class="fa-solid fa-location-dot me-2" style="color: #FF5A5F;"></i>
+                <span><%= listing.location %>, <%= listing.country %></span>
+              </div>
+            </div>
+            <div class="text-end">
+              <h3 class="text-danger fw-bold mb-0">
+                ₨<%= listing.price.toLocaleString("en-PK") %>
+              </h3>
+              <small class="text-muted">per night</small>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="mb-4">
+            <h5 class="fw-bold mb-3">Description</h5>
+            <p class="text-muted lead"><%= listing.description %></p>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold text-muted">LOCATION</h6>
+              <p class="mb-0"><%= listing.location %></p>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold text-muted">COUNTRY</h6>
+              <p class="mb-0"><%= listing.country %></p>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="d-flex gap-2">
+            <a
+              href="/listings/<%= listing._id %>/edit"
+              class="btn btn-warning btn-lg flex-grow-1"
+            >
+              <i class="fa-solid fa-pencil me-2"></i> Edit Listing
+            </a>
+            <form
+              action="/listings/<%= listing._id %>?_method=DELETE"
+              method="post"
+              style="display: inline-block;"
+            >
+              <button
+                type="submit"
+                class="btn btn-danger btn-lg"
+                onclick="return confirm('Are you sure you want to delete this listing?');"
+              >
+                <i class="fa-solid fa-trash me-2"></i> Delete
+              </button>
+            </form>
+          </div>
+
+          <a href="/listings" class="btn btn-outline-secondary btn-lg mt-3 w-100">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back to Listings
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="py-5">
+  <div class="mb-4">
+    <h1 class="display-4 fw-bold mb-2">Discover Properties</h1>
+    <p class="lead text-muted">Find your perfect place from thousands of amazing listings</p>
+  </div>
+
+  <% if (allListings.length === 0) { %>
+    <div class="alert alert-info text-center py-5" role="alert">
+      <i class="fa-solid fa-inbox fa-3x mb-3" style="color: #FF5A5F;"></i>
+      <h4>No listings available yet</h4>
+      <p>Check back soon or <a href="/listings/new">create the first listing!</a></p>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <% for (let listing of allListings) { %>
+        <div class="col">
+          <a href="/listings/<%= listing._id %>" class="text-decoration-none">
+            <div class="card h-100 shadow-sm transition-shadow" style="transition: all 0.3s ease;">
+              <div class="position-relative overflow-hidden" style="height: 250px;">
+                <img 
+                  src="<%= listing.image.url %>" 
+                  class="card-img-top w-100 h-100 object-fit-cover"
+                  alt="<%= listing.title %>"
+                  onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'"
+                />
+                <div class="position-absolute top-0 end-0 bg-danger text-white px-3 py-2 m-2 rounded-2">
+                  <strong>₨<%= listing.price.toLocaleString("en-PK") %></strong>
+                </div>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title text-dark fw-bold">
+                  <%= listing.title.length > 25 ? listing.title.substring(0, 25) + '...' : listing.title %>
+                </h5>
+                <div class="d-flex align-items-center text-muted small">
+                  <i class="fa-solid fa-location-dot me-2" style="color: #FF5A5F;"></i>
+                  <span><%= listing.location || 'Location TBA' %>, <%= listing.country || 'TBA' %></span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<style>
+  .transition-shadow:hover {
+    box-shadow: 0 8px 16px rgba(255, 90, 95, 0.15) !important;
+    transform: translateY(-4px);
+  }
+</style>

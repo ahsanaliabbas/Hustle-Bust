@@ -1,0 +1,28 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="py-5 text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2">
+        <div class="mb-5">
+          <i class="fa-solid fa-circle-exclamation" style="font-size: 4rem; color: #FF5A5F;"></i>
+        </div>
+        
+        <h1 class="display-4 fw-bold mb-4">Oops! Something went wrong</h1>
+        
+        <p class="lead text-muted mb-5">
+          <%= message || "An unexpected error occurred. Please try again later." %>
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center">
+          <a href="/listings" class="btn btn-danger btn-lg px-5">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back to Listings
+          </a>
+          <a href="/" class="btn btn-outline-secondary btn-lg px-5">
+            <i class="fa-solid fa-home me-2"></i> Go Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

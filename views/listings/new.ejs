@@ -1,0 +1,117 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="py-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-5">
+          <h1 class="card-title mb-4 fw-bold">
+            <i class="fa-solid fa-plus" style="color: #FF5A5F;"></i> List Your Property
+          </h1>
+          <p class="text-muted mb-4">Share your amazing property with thousands of travelers</p>
+
+          <form action="/listings" method="post" class="needs-validation" novalidate>
+            <div class="mb-4">
+              <label for="title" class="form-label fw-bold">Property Title</label>
+              <input
+                type="text"
+                name="listing[title]"
+                placeholder="e.g., Luxury Apartment in Downtown"
+                class="form-control form-control-lg"
+                required
+              />
+              <div class="invalid-feedback">Please provide a title</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="description" class="form-label fw-bold">Description</label>
+              <textarea
+                name="listing[description]"
+                placeholder="Describe your property features, amenities, and location highlights..."
+                class="form-control form-control-lg"
+                rows="5"
+                required
+              ></textarea>
+              <div class="invalid-feedback">Please provide a description</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="image-link" class="form-label fw-bold">Image URL</label>
+              <input
+                type="url"
+                name="listing[image][url]"
+                placeholder="https://images.unsplash.com/photo-..."
+                class="form-control form-control-lg"
+              />
+              <small class="text-muted">Leave empty for default image</small>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-4">
+                <label for="price" class="form-label fw-bold">Price (₨/night)</label>
+                <input
+                  type="number"
+                  name="listing[price]"
+                  placeholder="5000"
+                  class="form-control form-control-lg"
+                  min="0"
+                  required
+                />
+                <div class="invalid-feedback">Please enter a valid price</div>
+              </div>
+              <div class="col-md-8 mb-4">
+                <label for="location" class="form-label fw-bold">Location</label>
+                <input
+                  type="text"
+                  name="listing[location]"
+                  placeholder="e.g., Clifton, Karachi"
+                  class="form-control form-control-lg"
+                  required
+                />
+                <div class="invalid-feedback">Please enter a location</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="country" class="form-label fw-bold">Country</label>
+              <input
+                type="text"
+                name="listing[country]"
+                placeholder="e.g., Pakistan"
+                class="form-control form-control-lg"
+                required
+              />
+              <div class="invalid-feedback">Please enter a country</div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button type="submit" class="btn btn-danger btn-lg px-4">
+                <i class="fa-solid fa-check me-2"></i> Publish Listing
+              </button>
+              <a href="/listings" class="btn btn-outline-secondary btn-lg px-4">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Form validation
+  (function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      const forms = document.querySelectorAll('.needs-validation');
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+</script>
